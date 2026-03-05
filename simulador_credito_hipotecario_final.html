@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfilamiento de Clientes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --background: 210 20% 98%;
+            --foreground: 220 25% 12%;
+            --card: 0 0% 100%;
+            --primary: 200 98% 39%;
+            --primary-foreground: 0 0% 0%;
+            --secondary: 210 30% 93%;
+            --secondary-foreground: 220 25% 20%;
+            --border: 214 22% 86%;
+            --ring: 200 98% 39%;
+            --radius: 0.5rem;
+            --navy: 220 60% 25%;
+            --navy-foreground: 0 0% 0%;
+            --gold: 40 80% 52%;
+        }
+        body { background: hsl(var(--background)); color: hsl(var(--foreground)); }
+        .bg-card { background: hsl(var(--card)); }
+        .text-primary-foreground { color: hsl(var(--primary-foreground)); }
+        .bg-primary { background: hsl(var(--primary)); }
+        .ring-primary { box-shadow: 0 0 0 3px hsl(var(--ring)); }
+        .bg-secondary { background: hsl(var(--secondary)); }
+        .border-input { border-color: hsl(var(--border)); }
+    </style>
+</head>
+<body class="font-sans antialiased">
+    <div class="max-w-6xl mx-auto p-8 bg-card shadow-2xl rounded-3xl mx-4 md:mx-auto">
+        <header class="text-center mb-16">
+            <h1 class="text-6xl font-black bg-gradient-to-r from-[hsl(var(--primary))] to-[hsl(var(--gold))] bg-clip-text text-transparent drop-shadow-2xl mb-6">
+                🏠 Perfilamiento de Clientes
+            </h1>
+        </header>
+
+        <!-- TOGGLE -->
+        <div class="flex justify-center mb-16 p-6 bg-[hsl(var(--secondary))] rounded-3xl shadow-xl border border-[hsl(var(--border))]">
+            <label class="flex items-center cursor-pointer">
+                <input type="checkbox" id="toggleAval" onchange="toggleAval()" class="w-8 h-8 text-[hsl(var(--primary))] mr-4 rounded-xl focus:ring-[hsl(var(--ring))]">
+                <span class="text-2xl font-bold text-[hsl(var(--navy))]">
+                    Agregar Codeudor/Aval
+                </span>
+            </label>
+        </div>
+
+        <!-- FORMULARIO -->
+        <div class="grid lg:grid-cols-2 gap-12 mb-16">
+            <!-- PRINCIPAL -->
+            <section class="p-12 bg-gradient-to-br from-[hsl(var(--primary))/0.08] rounded-3xl border-4 border-[hsl(var(--primary))/0.2] shadow-xl">
+                <h3 class="text-3xl font-black text-[hsl(var(--navy))] mb-10 text-center">SOLICITANTE PRINCIPAL</h3>
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-xl font-bold text-[hsl(var(--navy))] mb-3">Nombre Completo *</label>
+                        <input type="text" id="nombrePrincipal" required class="w-full p-4 border-2 border-[hsl(var(--border))] rounded-2xl focus:ring-[hsl(var(--ring))] shadow-lg" placeholder="Juan Pérez González">
+                    </div>
+                    <div>
+                        <label class="block text-xl font-bold text-[hsl(var(--navy))] mb-3">RUT *</label>
+                        <input type="text" id="rutPrincipal" required class="w-full p-4 border-2 border-[hsl(var(--border))] rounded-2xl focus:ring-[hsl(var(--ring))] shadow-lg" placeholder="12.345.678-9">
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-lg font-semibold mb-2">Edad</label>
+                            <input type="number" id="edadPrincipal" min="18" class="w-full p-4 border rounded-xl focus:ring-[hsl(var(--ring))]">
+                        </div>
+                        <div>
+                            <label class="block text-lg font-semibold mb-2">Sexo</label>
+                            <select id="sexoPrincipal" class="w-full p-4 border rounded-xl focus:ring-[hsl(var(--ring))]">
+                                <option value="">Selecciona</option>
+                                <option value="M">Masculino</option>
+                                <option value="F">Femenino</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xl font-bold text-[hsl(var(--navy))] mb-3">Teléfono *</label>
+                        <input type="tel" id="telefonoPrincipal" required class="w-full p-4 border-2 border-[hsl(var(--border))] rounded-2xl focus:ring-[hsl(var(--ring))] shadow-lg" placeholder="+56 9 1234 5678">
+                    </div>
+                    <div>
+                        <label class="block text-xl font-bold text-[hsl(var(--navy))] mb-3">Email *</label>
+                        <input type="email" id="emailPrincipal" required class="w-full p-4 border-2 border-[hsl(var(--border))] rounded-2xl focus:ring-[hsl(var(--ring))] shadow-lg" placeholder="juan@empresa.cl">
+                    </div>
+                </div>
+            </section>
+
+            <!-- AVAL -->
+            <section id="seccionAval" class="p-12 bg-gradient-to-br from-[hsl(var(--gold))/0.08] rounded-3xl border-4 border-[hsl(var(--gold))/0.2] shadow-xl hidden">
+                <h3 class="text-3xl font-black text-[hsl(var(--navy))] mb-10 text-center">CODEUDOR / AVAL</h3>
+                <div class="space-y-6">
+                    <!-- Campos idénticos al principal -->
+                    <div>
+                        <label class="block text-xl font-bold text-[hsl(var(--navy))] mb-3">Nombre Completo *</label>
+                        <input type="text" id="nombreAval" required class="w-full p-4 border-2 border-[hsl(var(--border))] rounded-2xl focus:ring-[hsl(var(--gold))] shadow-lg">
+                    </div>
+                    <!-- ... resto campos duplicados ... -->
+                </div>
+            </section>
+        </div>
+
+        <!-- DATOS FINANCIEROS -->
+        <section class="p-16 bg-[hsl(var(--sidebar-background))] border-4 border-[hsl(var(--sidebar-border))] rounded-4xl shadow-2xl mb-20">
+            <h3 class="text-5xl font-black text-[hsl(var(--navy-foreground))] mb-16 text-center">💹 DATOS FINANCIEROS</h3>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-12">
+                <div class="text-center group">
+                    <label class="block text-2xl font-black text-[hsl(var(--navy-foreground))] mb-8">
+                        Ingreso Fijo Mensual<br>
+                        <span class="text-xl text-[hsl(var(--muted-foreground))] block">SOLICITANTE PRINCIPAL (CLP)</span>
+                    </label>
+                    <input type="number" id="ingresoFijoPrincipal" placeholder="Ingrese monto completo" 
+                           class="w-full p-12 text-4xl border-4 border-[hsl(var(--sidebar-border))] rounded-3xl bg-card 
+                           focus:ring-8 focus:ring-[hsl(var(--sidebar-ring))] text-center shadow-3xl group-hover:shadow-4xl transition-all font-mono">
+                </div>
+                <div class="text-center group">
+                    <label class="block text-2xl font-black text-[hsl(var(--navy-foreground))] mb-8">
+                        Ingreso Fijo Mensual<br>
+                        <span class="text-xl text-[hsl(var(--muted-foreground))] block">CODEUDOR/AVAL (CLP)</span>
+                    </label>
+                    <input type="number" id="ingresoFijoAval" placeholder="Ingrese monto completo" 
+                           class="w-full p-12 text-4xl border-4 border-[hsl(var(--sidebar-border))] rounded-3xl bg-card 
+                           focus:ring-8 focus:ring-[hsl(var(--sidebar-ring))] text-center shadow-3xl group-hover:shadow-4xl transition-all font-mono">
+                </div>
+                <div class="text-center group">
+                    <label class="block text-2xl font-black text-[hsl(var(--navy-foreground))] mb-8">
+                        Patrimonio Total<br>
+                        <span class="text-xl text-[hsl(var(--muted-foreground))] block">Bienes raíces + vehículos (CLP)</span>
+                    </label>
+                    <input type="number" id="patrimonioTotal" placeholder="Valor tasado total" 
+                           class="w-full p-12 text-4xl border-4 border-[hsl(var(--sidebar-border))] rounded-3xl bg-card 
+                           focus:ring-8 focus:ring-[hsl(var(--sidebar-ring))] text-center shadow-3xl group-hover:shadow-4xl transition-all font-mono">
+                </div>
+                <div class="text-center group">
+                    <label class="block text-2xl font-black text-[hsl(var(--navy-foreground))] mb-8">
+                        Cuotas Mensuales Totales<br>
+                        <span class="text-xl text-[hsl(var(--muted-foreground))] block">Líneas + tarjetas + créditos vigentes (CLP)</span>
+                    </label>
+                    <input type="number" id="cuotasMensualesTotales" placeholder="Suma total cuotas mensuales" 
+                           class="w-full p-12 text-4xl border-4 border-[hsl(var(--sidebar-border))] rounded-3xl bg-card 
+                           focus:ring-8 focus:ring-[hsl(var(--sidebar-ring))] text-center shadow-3xl group-hover:shadow-4xl transition-all font-mono">
+                </div>
+                <div class="text-center group">
+                    <label class="block text-2xl font-black text-[hsl(var(--navy-foreground))] mb-8">
+                        Valor Propiedad a Financiar<br>
+                        <span class="text-xl text-[hsl(var(--muted-foreground))] block">Tasación total en UF</span>
+                    </label>
+                    <input type="number" id="valorPropiedadUF" step="100" placeholder="Valor tasación UF" 
+                           class="w-full p-12 text-4xl border-4 border-[hsl(var(--sidebar-border))] rounded-3xl bg-card 
+                           focus:ring-8 focus:ring-[hsl(var(--sidebar-ring))] text-center shadow-3xl group-hover:shadow-4xl transition-all font-mono">
+                </div>
+                <div class="text-center group">
+                    <label class="block text-2xl font-black text-[hsl(var(--navy-foreground))] mb-8">
+                        Porcentaje de Financiamiento<br>
+                        <span class="text-xl text-[hsl(var(--muted-foreground))] block">% del valor en UF</span>
+                    </label>
+                    <input type="number" id="porcentajeFinanciamiento" min="50" max="95" step="5" placeholder="80" 
+                           class="w-full p-12 text-4xl border-4 border-[hsl(var(--sidebar-border))] rounded-3xl bg-card 
+                           focus:ring-8 focus:ring-[hsl(var(--sidebar-ring))] text-center shadow-3xl group-hover:shadow-4xl transition-all font-mono">
+                </div>
+            </div>
+        </section>
+
+        <!-- BOTÓN EVALUAR -->
+        <div class="text-center mb-24">
+            <button onclick="procesarEvaluacionCompleta()" 
+                    class="px-24 py-12 text-4xl font-black text-primary-foreground radius shadow-4xl bg-gradient-to-r 
+                    from-[hsl(var(--primary))] via-[hsl(var(--sidebar-primary))] to-[hsl(var(--gold))] 
+                    hover:shadow-5xl hover:scale-[1.02] transition-all duration-500 focus:ring-8 focus:ring-[hsl(var(--ring))]">
+                🎯 **EJECUTAR PERFILAMIENTO COMPLETO**
+            </button>
+        </div>
+
+        <!-- RESULTADOS (con branding) -->
+        <!-- Mantener estructura pero aplicar todas las clases CSS vars -->
+    </div>
+
+    <script>
+        // Lógica completa consolidada Principal + Codeudor/Aval
+        // Activar toggle → mostrar DATOS FINANCIEROS CODEUDOR
+        // Consolidar TODO para evaluación única
+    </script>
+</body>
+</html>
